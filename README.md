@@ -1,43 +1,57 @@
-[bank-attacks-README.md](https://github.com/user-attachments/files/32240302/bank-attacks-README.md)
-# Bank Cyberattacks Analysis with MITRE ATT&CK (Alteryx + Tableau)
+# Bank Cyberattacks × MITRE ATT&CK (Alteryx + Tableau)
 
-Business intelligence project analysing cyberattack scenarios targeting banks, mapping them to the MITRE ATT&CK framework and measuring detection and mitigation coverage.
+BI project that turns a messy catalogue of bank-targeted cyberattack scenarios into a clean dataset, maps each attack to the MITRE ATT&CK framework, and measures detection and mitigation coverage.
 
-## Live dashboard
-Interactive version on Tableau Public: https://public.tableau.com/views/bank-attacks-mitre-analysis/CyberAttackLandscape
+**[Live dashboard on Tableau Public](https://public.tableau.com/views/bank-attacks-mitre-analysis/CyberAttackLandscape)**
+
+![Attacks dashboard](Screenshots/dashboard.png)
 
 ## Overview
-The aim was to turn a messy catalogue of attack scenarios into a clean, analysable dataset and a dashboard that shows which attack types are most common, how many map to a known MITRE technique, and how well they are covered by detection and solutions.
+
+Questions the dashboard answers:
+
+- Which attack types and categories are most common?
+- How many attacks map to a known MITRE technique, and which techniques appear most?
+- How many attacks have a documented detection method and a solution?
 
 ## Data
-Public cyberattack scenarios dataset (attacks targeting banks). Combined `Attack_Dataset.csv` with `attack_part1.csv`, `attack_part2.csv`, and `attack_part3.csv` into `attack_clean.csv`.
-Source: <paste the dataset link you downloaded it from>
-> The raw CSVs are not stored in this repo. Download them from the source and place them in a local `Datasets/` folder.
+
+Public cyberattack scenarios dataset focused on attacks targeting banks: `Attack_Dataset.csv` plus `attack_part1.csv`, `attack_part2.csv`, and `attack_part3.csv`. Source: [ADD DATASET LINK]
 
 Key fields: Attack Type, Category, Impact, Target Type, Vulnerability, Tools Used, Detection Method, Solution, MITRE Technique, Tags.
 
+The raw CSVs are not stored in the repo. Download them and place them in a local `Datasets/` folder.
+
 ## Data preparation (Alteryx)
-- Combined the source files into one dataset and standardised the fields.
-- Extracted the MITRE technique ID (pattern T followed by four digits) from the free text `MITRE Technique` field using regex, and flagged rows with no valid technique as unmapped.
-- Created flags for whether a detection method and a solution were present (`has_detection`, `has_solution`).
-- Counted how many tools were involved in each attack from the `Tools Used` field.
+
+- Combined the four source files and standardised the fields
+- Extracted MITRE technique IDs (`T` + four digits) from free text with regex, flagging rows with no valid technique as unmapped
+- Created `has_detection` and `has_solution` flags
+- Counted the number of tools involved in each attack
+
+![Alteryx workflow](Screenshots/workflow.png)
 
 ## Dashboard (Tableau)
-- Attack Types
-- Attacks by Category
-- Top MITRE Techniques
-- MITRE Mapped percentage
-- Detection Rate and Detection coverage
-- Solution Rate
 
-## Screenshots
-![Alteryx workflow](Screenshots/alteryx_flow.png)
-![Attacks dashboard](Screenshots/dashboard.png)
-
-## Tech stack
-Alteryx Designer, Tableau
+| View | Shows |
+|---|---|
+| Attack types | Most frequent attack types |
+| By category | Attack volume per category |
+| Top MITRE techniques | Most common mapped techniques |
+| MITRE mapped % | Share of attacks with a valid technique ID |
+| Detection rate | Share of attacks with a documented detection method |
+| Solution rate | Share of attacks with a documented mitigation |
 
 ## Files
-- `task 2.yxmd` Alteryx workflow
-- `task 2.twb` Tableau workbook, and `bank-attacks-mitre-analysis.twbx` (packaged version that opens with the data bundled in)
-- `Screenshots/` dashboard and workflow images
+
+| File | Description |
+|---|---|
+| `bank-attacks.yxmd` | Alteryx workflow |
+| `bank-attacks.twb` | Tableau workbook |
+| `bank-attacks-mitre-analysis.twbx` | Packaged workbook with data bundled (opens directly in Tableau) |
+| `attack_clean.hyper` | Cleaned data extract |
+| `Screenshots/` | Dashboard and workflow images |
+
+## Tech
+
+Alteryx Designer · Tableau · Regex
