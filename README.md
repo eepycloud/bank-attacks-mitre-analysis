@@ -16,11 +16,11 @@ Questions the dashboard answers:
 
 ## Data
 
-Public cyberattack scenarios dataset focused on attacks targeting banks: `Attack_Dataset.csv` plus `attack_part1.csv`, `attack_part2.csv`, and `attack_part3.csv`. Source: [ADD DATASET LINK]
+A public cyberattack scenarios dataset, combined with additional scenario files (`attack_part1–3.csv`) and modified for this project to focus on attacks targeting banks.
 
 Key fields: Attack Type, Category, Impact, Target Type, Vulnerability, Tools Used, Detection Method, Solution, MITRE Technique, Tags.
 
-The raw CSVs are not stored in the repo. Download them and place them in a local `Datasets/` folder.
+The raw CSVs are not stored in the repo. The cleaned data is included in `attack_clean.hyper` and the packaged `.twbx` workbook.
 
 ## Data preparation (Alteryx)
 
