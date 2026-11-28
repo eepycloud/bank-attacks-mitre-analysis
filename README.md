@@ -29,7 +29,7 @@ The raw CSVs are not stored in the repo. Download them and place them in a local
 - Created `has_detection` and `has_solution` flags
 - Counted the number of tools involved in each attack
 
-![Alteryx workflow](Screenshots/workflow.png)
+![Alteryx workflow](Screenshots/alteryx_flow.png)
 
 ## Dashboard (Tableau)
 
